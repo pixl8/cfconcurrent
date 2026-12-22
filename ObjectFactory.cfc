@@ -166,7 +166,8 @@ component output="false" accessors="true"{
 
 	private array function _getLuceeLib() {
 		var basePath = GetDirectoryFromPath( GetCurrentTemplatePath() ) & "/luceelib/";
-		if ( _isJakarta() ) {
+		// Lucee 6 (verified 6.2.6.19) CFMLEngine.createPageContext() still uses javax.servlet types, even on a jakarta container (Tomcat 11)
+		if ( _isJakarta() && Val( ListFirst( server.lucee.version, "." ) ) >= 7 ) {
 			return [ basePath & "cfconcurrent-jakarta.jar" ];
 		}
 
